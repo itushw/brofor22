@@ -5,9 +5,16 @@ import { db } from "../lib/firebase";
 import { collection, getDocs, doc, updateDoc } from "firebase/firestore";
 import { Shield, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
+interface UserRecord {
+  id: string;
+  email?: string;
+  name?: string;
+  role?: string;
+}
+
 export default function SettingsPage() {
   const { user, role } = useAuth();
-  const [users, setUsers] = useState<any[]>([]);
+  const [users, setUsers] = useState<UserRecord[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [updateMessage, setUpdateMessage] = useState("");
   const updateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -49,7 +56,7 @@ export default function SettingsPage() {
       if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
       updateTimerRef.current = setTimeout(() => setUpdateMessage(""), 3000);
       fetchUsers();
-    } catch (err: any) {
+    } catch (err) {
       console.error("Error updating role:", err);
       alert("Failed to update role. Check console for details.");
     }
