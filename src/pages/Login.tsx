@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { auth, db } from '../lib/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, OAuthProvider } from 'firebase/auth';
+import type { User, AuthProvider } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { Github, Mail } from 'lucide-react';
@@ -13,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSuccessfulAuth = async (user: any) => {
+  const handleSuccessfulAuth = async (user: User) => {
     // Check if user doc exists
     const userRef = doc(db, 'users', user.uid);
     const userSnap = await getDoc(userRef);
@@ -40,21 +41,21 @@ export default function LoginPage() {
         const credential = await createUserWithEmailAndPassword(auth, email, password);
         await handleSuccessfulAuth(credential.user);
       }
-    } catch (err: any) {
-      setError(err.message || 'Authentication failed');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleOAuth = async (provider: any) => {
+  const handleOAuth = async (provider: AuthProvider) => {
     setError('');
     setLoading(true);
     try {
       const credential = await signInWithPopup(auth, provider);
       await handleSuccessfulAuth(credential.user);
-    } catch (err: any) {
-      setError(err.message || 'OAuth authentication failed');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'OAuth authentication failed');
     } finally {
       setLoading(false);
     }
