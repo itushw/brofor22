@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import AppLayout from "../components/Layout";
 import { useAuth } from "../lib/auth-context";
 import { db } from "../lib/firebase";
@@ -10,11 +10,17 @@ export default function SettingsPage() {
   const [users, setUsers] = useState<any[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [updateMessage, setUpdateMessage] = useState("");
+  const updateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (role === "admin") {
       fetchUsers();
     }
   }, [role]);
+  useEffect(() => {
+    return () => {
+      if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
+    };
+  }, []);
   const fetchUsers = async () => {
     setLoadingUsers(true);
     try {
@@ -40,7 +46,8 @@ export default function SettingsPage() {
         email: userEmail,
       });
       setUpdateMessage("Role updated successfully.");
-      setTimeout(() => setUpdateMessage(""), 3000);
+      if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
+      updateTimerRef.current = setTimeout(() => setUpdateMessage(""), 3000);
       fetchUsers();
     } catch (err: any) {
       console.error("Error updating role:", err);
