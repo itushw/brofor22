@@ -3,11 +3,17 @@ import AppLayout from '../components/Layout';
 import { UploadCloud, File, AlertCircle, CheckCircle2 } from 'lucide-react';
 import Papa from 'papaparse';
 
+interface UploadResult {
+  totalRows: number;
+  errors: number;
+  validRows: number;
+}
+
 export default function DataUploadPage() {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [result, setResult] = useState<any | null>(null);
+  const [result, setResult] = useState<UploadResult | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const doneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -199,4 +205,4 @@ export default function DataUploadPage() {
       </div>
     </AppLayout>
   );
-}
+                }
