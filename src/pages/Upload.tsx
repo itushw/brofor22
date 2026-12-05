@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import AppLayout from '../components/Layout';
 import { UploadCloud, File, AlertCircle, CheckCircle2 } from 'lucide-react';
 import Papa from 'papaparse';
@@ -8,6 +8,15 @@ export default function DataUploadPage() {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<any | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const doneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (doneTimerRef.current) clearTimeout(doneTimerRef.current);
+    };
+  }, []);
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
@@ -22,10 +31,12 @@ export default function DataUploadPage() {
     setProgress(0);
 
     // Simulate progress
-    const interval = setInterval(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 90) {
-          clearInterval(interval);
+        if (prev >= 90 && intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
           return 90;
         }
         return prev + 10;
@@ -35,8 +46,8 @@ export default function DataUploadPage() {
     Papa.parse(file, {
       header: true,
       complete: (results) => {
-        setTimeout(() => {
-          clearInterval(interval);
+        doneTimerRef.current = setTimeout(() => {
+          if (intervalRef.current) clearInterval(intervalRef.current);
           setProgress(100);
           setUploading(false);
           setResult({
@@ -47,7 +58,7 @@ export default function DataUploadPage() {
         }, 1500); // Simulate ML processing time
       },
       error: (error) => {
-        clearInterval(interval);
+        if (intervalRef.current) clearInterval(intervalRef.current);
         setUploading(false);
         console.error(error);
       },
