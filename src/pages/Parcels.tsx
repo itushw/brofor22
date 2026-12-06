@@ -156,7 +156,7 @@ export default function ParcelsPage() {
               <select
                 value={riskFilter}
                 onChange={(e) => {
-                  setRiskFilter(e.target.value as any);
+                  setRiskFilter(e.target.value as RiskLevel | "All");
                   setCurrentPage(1);
                 }}
                 className="block w-full sm:w-48 pl-3 pr-10 py-2 border border-zinc-300 dark:border-zinc-700 rounded-none bg-black/50 text-zinc-800 dark:text-zinc-300 sm:text-xs focus:outline-none focus:ring-1 focus:ring-blue-500/50 inset_0_1px_3px_rgba(0,0,0,0.5)]"
