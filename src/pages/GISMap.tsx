@@ -30,7 +30,7 @@ export default function GISMapPage() {
             <Filter className="h-4 w-4 text-zinc-600 dark:text-zinc-400 ml-2" />{" "}
             <select
               value={riskFilter}
-              onChange={(e) => setRiskFilter(e.target.value as any)}
+              onChange={(e) => setRiskFilter(e.target.value as RiskLevel | "All")}
               className="bg-transparent text-xs text-zinc-800 dark:text-zinc-300 border-none focus:ring-0 cursor-pointer pr-8 py-1 font-semibold font-bold"
             >
               {" "}
