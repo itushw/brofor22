@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import AppLayout from "../components/Layout";
 import { staticParcels, RiskLevel } from "../lib/data";
 import { Filter } from "lucide-react";

@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import AppLayout from "../components/Layout";
-import { Activity, Download, Filter, TerminalSquare } from "lucide-react";
+import { Download, Filter, TerminalSquare } from "lucide-react";
 import { format } from "date-fns";
 type LogLevel = "INFO" | "WARN" | "ERROR" | "SYSTEM";
 interface LogEntry {

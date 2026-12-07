@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import AppLayout from "../components/Layout";
 import { useAuth } from "../lib/auth-context";
 import { db } from "../lib/firebase";

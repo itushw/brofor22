@@ -1,4 +1,3 @@
-import React from "react";
 import AppLayout from "../components/Layout";
 import { motion } from "motion/react";
 import { ShieldCheck, FileText, Lock } from "lucide-react";

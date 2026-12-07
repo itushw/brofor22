@@ -4,7 +4,7 @@ import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithP
 import type { User, AuthProvider } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { Github, Mail } from 'lucide-react';
+import { Github } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import AppLayout from "../components/Layout";
 import { staticParcels, Parcel } from "../lib/data";
 import {

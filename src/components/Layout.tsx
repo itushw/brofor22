@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { LayoutDashboard, Map as MapIcon, AlertTriangle, FileText, UploadCloud, Settings, Search, Bell, Menu, LogOut, Activity, CheckCircle2, X, Sun, Moon, Shield
+import { LayoutDashboard, Map as MapIcon, AlertTriangle, FileText, UploadCloud, Settings, Search, Bell, Menu, LogOut, Activity, X, Sun, Moon
 } from 'lucide-react';
 import Chatbot from './Chatbot';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
