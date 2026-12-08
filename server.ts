@@ -82,7 +82,7 @@ async function startServer() {
   });
 
   // Maps Config Route
-  app.get("/api/config/maps", (req, res) => {
+  app.get("/api/config/maps", (_req, res) => {
     const key = process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || "";
     res.json({ apiKey: key });
   });
@@ -98,7 +98,7 @@ async function startServer() {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
     // For Express 4
-    app.get("*", (req, res) => {
+    app.get("*", (_req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }
